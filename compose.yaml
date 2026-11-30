@@ -49,9 +49,12 @@ services:
       VI_YOLO_WEIGHTS: ${VI_YOLO_WEIGHTS:-/models/best.pt}
       VI_DEMO_OLLAMA_URL: ${VI_DEMO_OLLAMA_URL:-http://ollama:11434}
       VI_DEMO_VISION_MODEL: ${VI_DEMO_VISION_MODEL:-qwen2.5vl:3b}
+      # "Teach from one photo" defect checks are stored here.
+      VI_DEFECT_MODEL_DIR: /var/lib/viweb-defects
     volumes:
       - ./models:/models:ro
       - training-runs:/var/lib/viweb-training:ro
+      - defect-models:/var/lib/viweb-defects
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health/live', timeout=2)"]
       interval: 3s
@@ -149,4 +152,5 @@ volumes:
   postgres:
   examples:
   training-runs:
+  defect-models:
   ollama:
