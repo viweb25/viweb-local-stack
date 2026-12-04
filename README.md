@@ -108,8 +108,7 @@ DATABASE_CONTEXT=../viweb-db
 INFERENCE_CONTEXT=../viweb-inference
 ```
 
-Use the `inspection-onboarding` branch in `viweb-ai` and the matching
-revisions of the other repositories. With current checkouts, startup is
+Use matching revisions of the API, database, inference and frontend. With those checkouts, startup is
 still `docker compose up -d --build --wait` here and `npm run dev` in
 `viweb-frontend`. Frontend installation uses `npm ci` once per checkout.
 
@@ -122,7 +121,7 @@ to the camera. Clone the repositories side by side:
 mkdir viweb-workspace
 cd viweb-workspace
 git clone https://github.com/viweb25/viweb-local-stack.git
-git clone --branch inspection-onboarding https://github.com/viweb25/viweb-ai.git
+git clone https://github.com/viweb25/viweb-ai.git
 git clone https://github.com/viweb25/viweb-db.git
 git clone https://github.com/viweb25/viweb-inference.git
 git clone https://github.com/viweb25/viweb-frontend.git
@@ -153,6 +152,9 @@ browser origin) and choose **Sign up**. Then:
    drag a box around the item, then **No, this photo is done. Next photo**.
 4. **Train**: check the "Before you start" list, choose **Balanced**, press **Start training**.
 5. **Test**: upload a new photo or start the camera. The result shows **PASS** or **FAIL**.
+6. **Use**: create an inspection program from the model version you tested. Set its
+   zones and expected counts, test it with a representative board, then publish it
+   for the operator screen.
 
 To update later, run `git pull` in each repository and repeat the
 `docker compose -f compose.yaml -f compose.separate.yaml up -d --build --wait` command.
