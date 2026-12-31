@@ -52,6 +52,7 @@ services:
       VI_DEFECT_MODEL_DIR: /var/lib/viweb-defects
     volumes:
       - ./models:/models:ro
+      - examples:/var/lib/viweb-panel-images:ro
       - training-runs:/var/lib/viweb-training:ro
       - defect-models:/var/lib/viweb-defects
     healthcheck:
